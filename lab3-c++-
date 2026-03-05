@@ -1,0 +1,117 @@
+//question1
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "enter a positive integer greater than 1: ";
+    cin >> n;
+
+    while(n <= 1){
+        cout << "enter a positive integer greater than 1: ";
+        cin >> n;
+    }
+
+    int steps = 0;
+    int current = n;
+
+    while(current != 1){
+        cout << current << " -> ";
+
+        if(current % 2 == 0)
+            current = current / 2;
+        else
+            current = current * 3 + 1;
+
+        steps++;
+    }
+
+    cout << 1 << endl;
+    cout << "Total steps: " << steps << endl;
+
+    return 0;
+}
+
+
+//question2
+
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    int n;
+
+    cout << "enter a number between 10 and 100: ";
+    cin >> n;
+
+    while(n < 10 || n > 100){
+        cout << "Invalid , enter a number between 10 and 100: ";
+        cin >> n;
+    }
+
+    int fizz=0, buzz=0, fizzbuzz=0;
+
+    for(int i=1;i<=n;i++){
+
+        if(i % 7 == 0){
+            cout << "(" << i << " is skipped)" << endl;
+            continue;
+        }
+
+        if(i % 3 == 0 && i % 5 == 0){
+            cout << "FizzBuzz" << endl;
+            fizzbuzz++;
+        }
+        else if(i % 3 == 0){
+            cout << "Fizz" << endl;
+            fizz++;
+        }
+        else if(i % 5 == 0){
+            cout << "Buzz" << endl;
+            buzz++;
+        }
+        else{
+            cout << i << endl;
+        }
+    }
+
+    cout << "--- Summary ---" << endl;
+    cout << "Fizz count: " << fizz << endl;
+    cout << "Buzz count: " << buzz << endl;
+    cout << "FizzBuzz count: " << fizzbuzz << endl;
+
+    return 0;
+}
+
+
+//question3
+
+#include <iostream>
+using namespace std;
+
+int main(){
+
+    int n;
+
+    cout << "enter a number between 3 and 9: ";
+    cin >> n;
+
+    while(n < 3 || n > 9){
+        cout << "enter a number between 3 and 9: ";
+        cin >> n;
+    }
+
+    for(int i=1;i<2*n;i++){
+        int k = n - abs(n-i);
+
+        for(int j=0;j<k;j++)
+            cout << "*";
+
+        cout << endl;
+    }
+
+    return 0;
+}
