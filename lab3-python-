@@ -1,0 +1,69 @@
+#question1
+
+
+n = int(input(" enter a positive integer greater than 1: "))
+
+while n <= 1:
+    n = int(input("enter a positive integer greater than 1: "))
+
+steps = 0
+current = n
+
+while current != 1:
+    print(current, end=" → ")
+
+    if current % 2 == 0:
+        current = current // 2
+    else:
+        current = current * 3 + 1
+
+    steps += 1
+
+print(1)
+print("Total steps:", steps)
+
+#question2
+
+
+while n < 10 or n > 100:
+    print("Invalid input.")
+    n = int(input(" enter a number between 10 and 100: "))
+
+fizz = 0
+buzz = 0
+fizzbuzz = 0
+
+for i in range(1, n+1):
+
+    if i % 7 == 0:
+        print(f"({i} is skipped)")
+        continue
+
+    if i % 3 == 0 and i % 5 == 0:
+        print("FizzBuzz")
+        fizzbuzz += 1
+    elif i % 3 == 0:
+        print("Fizz")
+        fizz += 1
+    elif i % 5 == 0:
+        print("Buzz")
+        buzz += 1
+    else:
+        print(i)
+
+print("--- Summary ---")
+print("Fizz count:", fizz)
+print("Buzz count:", buzz)
+print("FizzBuzz count:", fizzbuzz)
+
+#question3
+
+
+n = int(input("enter a number between 3 and 9: "))
+
+while n < 3 or n > 9:
+    n = int(input("enter a number between 3 and 9: "))
+
+for i in range(1, 2*n):
+    k = n - abs(n - i)
+    print("*" * k)
